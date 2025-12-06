@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字政策与法规简报 - 2025年第2期</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "SimSun", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .category {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .category-icon {
+            font-size: 28px;
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+        }
+        
+        .transformation { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .manufacturing { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .data { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .education { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .government { background: linear-gradient(135deg, #30cfd0, #330867); }
+        .financial { background: linear-gradient(135deg, #a8edea, #fed6e3); }
+        .regulation { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+        
+        .category-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+        
+        .category-count {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .file-item:hover {
+            background: #e9ecef;
+            border-left-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .file-icon {
+            font-size: 16px;
+            margin-right: 12px;
+            color: #667eea;
+        }
+        
+        .file-name {
+            flex: 1;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .file-date {
+            font-size: 12px;
+            color: #666;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: 40px;
+        }
+        
+        .search-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .all-files-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .all-files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .all-files-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏛️ 数字政策与法规简报</h1>
+            <div class="subtitle">2025年第2期 · 数字化转型政策汇编</div>
+            <div class="date">发布日期：2025年7月</div>
+            <div class="stats">
+                <div class="stat-item">📄 政策文件：17个</div>
+                <div class="stat-item">🏭 涉及行业：7个</div>
+                <div class="stat-item">📊 发布部门：15+个</div>
+            </div>
+        </header>
+
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="🔍 搜索政策文件..." id="searchInput">
+            <button id="clearSearch" style="margin-left: 10px; padding: 15px 20px; border: none; border-radius: 30px; background: rgba(255, 255, 255, 0.9); color: #667eea; cursor: pointer; font-size: 14px; transition: all 0.3s ease; display: none;">清空</button>
+        </div>
+
+        <div class="categories">
+            <!-- 数字化转型 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon transformation">🔄</div>
+                    <div class="category-title">数字化转型战略</div>
+                    <div class="category-count">2个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="2025年数字化绿色化协同转型发展工作要点-html-20251206.html" class="file-item">
+                        <span class="file-icon">📋</span>
+                        <span class="file-name">2025年数字化绿色化协同转型发展工作要点</span>
+                        <span class="file-date">05月</span>
+                    </a>
+                    <a href="六部门关于开展2025年度智能工厂梯度培育行动的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">📋</span>
+                        <span class="file-name">2025年度智能工厂梯度培育行动通知</span>
+                        <span class="file-date">06-19</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 制造业与智能制造 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon manufacturing">🏭</div>
+                    <div class="category-title">制造业与智能制造</div>
+                    <div class="category-count">5个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="电子信息制造业数字化转型实施方案-html-20251206.html" class="file-item">
+                        <span class="file-icon">📱</span>
+                        <span class="file-name">电子信息制造业数字化转型实施方案</span>
+                        <span class="file-date">06月</span>
+                    </a>
+                    <a href="纺织工业数字化转型实施方案-html-20251206.html" class="file-item">
+                        <span class="file-icon">👔</span>
+                        <span class="file-name">纺织工业数字化转型实施方案</span>
+                        <span class="file-date">06月</span>
+                    </a>
+                    <a href="食品工业数字化转型实施方案-html-20251206.html" class="file-item">
+                        <span class="file-icon">🍽️</span>
+                        <span class="file-name">食品工业数字化转型实施方案</span>
+                        <span class="file-date">06月</span>
+                    </a>
+                    <a href="智能制造典型场景参考指引_(2025年版)-html-20251206.html" class="file-item">
+                        <span class="file-icon">📘</span>
+                        <span class="file-name">智能制造典型场景参考指引（2025年版）</span>
+                        <span class="file-date">04-19</span>
+                    </a>
+                    <a href="国家新闻出版署关于印发《印刷业数字化三年行动计划（2025—2027年）》的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">🖨️</span>
+                        <span class="file-name">印刷业数字化三年行动计划（2025-2027年）</span>
+                        <span class="file-date">06-06</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 数据安全与治理 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon data">🔐</div>
+                    <div class="category-title">数据安全与治理</div>
+                    <div class="category-count">4个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="数据出境安全评估申报指南（第三版）-html-20251206.html" class="file-item">
+                        <span class="file-icon">🛡️</span>
+                        <span class="file-name">数据出境安全评估申报指南（第三版）</span>
+                        <span class="file-date">03月</span>
+                    </a>
+                    <a href="政务数据共享条例-html-20251206.html" class="file-item">
+                        <span class="file-icon">🏛️</span>
+                        <span class="file-name">政务数据共享条例</span>
+                        <span class="file-date">06-03</span>
+                    </a>
+                    <a href="国家数据局综合司关于组织开展2025年可信数据空间创新发展试点工作的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">🔗</span>
+                        <span class="file-name">2025年可信数据空间创新发展试点工作通知</span>
+                        <span class="file-date">04-03</span>
+                    </a>
+                    <a href="中国人民银行业务领域数据安全管理办法-html-20251206.html" class="file-item">
+                        <span class="file-icon">🏦</span>
+                        <span class="file-name">中国人民银行业务领域数据安全管理办法</span>
+                        <span class="file-date">05-01</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 教育数字化 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon education">🎓</div>
+                    <div class="category-title">教育数字化</div>
+                    <div class="category-count">1个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="教育部等九部门关于加快推进教育数字化的意见-html-20251206.html" class="file-item">
+                        <span class="file-icon">📚</span>
+                        <span class="file-name">教育部等九部门关于加快推进教育数字化的意见</span>
+                        <span class="file-date">04-11</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 政务服务 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon government">🏢</div>
+                    <div class="category-title">政务服务创新</div>
+                    <div class="category-count">2个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="国家发展改革委_公安部_国家数据局关于全面推行以专项信用报告替代有无违法违规记录证明的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">📋</span>
+                        <span class="file-name">全面推行以专项信用报告替代有无违法违规记录证明通知</span>
+                        <span class="file-date">04-29</span>
+                    </a>
+                    <a href="中国气象局办公室关于征集气象行业高质量数据集典型案例的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">🌤️</span>
+                        <span class="file-name">征集气象行业高质量数据集典型案例通知</span>
+                        <span class="file-date">06-17</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 财经政策 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon financial">💰</div>
+                    <div class="category-title">财经政策</div>
+                    <div class="category-count">1个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="关于推广应用电子凭证会计数据标准的通知-html-20251206.html" class="file-item">
+                        <span class="file-icon">🧾</span>
+                        <span class="file-name">关于推广应用电子凭证会计数据标准的通知</span>
+                        <span class="file-date">05-09</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 法规条例 -->
+            <div class="category">
+                <div class="category-header">
+                    <div class="category-icon regulation">⚖️</div>
+                    <div class="category-title">法规条例</div>
+                    <div class="category-count">1个文件</div>
+                </div>
+                <div class="file-list">
+                    <a href="中华人民共和国国务院令（第810号）-html-20251206.html" class="file-item">
+                        <span class="file-icon">📜</span>
+                        <span class="file-name">互联网平台企业涉税信息报送规定</span>
+                        <span class="file-date">06-20</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 全部文件列表 -->
+        <div class="all-files-section">
+            <h2 style="text-align: center; color: #333; margin-bottom: 20px;">📚 全部文件列表</h2>
+            <div class="all-files-grid" id="allFilesGrid">
+                <!-- 通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 辽宁省律师协会数字法治与数字经济专业委员会</p>
+            <p>技术支持：数字普法工作小组</p>
+        </footer>
+    </div>
+
+    <script>
+        // 所有文件数据
+        const allFiles = [
+            { name: "2025年数字化绿色化协同转型发展工作要点", file: "2025年数字化绿色化协同转型发展工作要点-html-20251206.html", date: "05月", category: "数字化转型战略" },
+            { name: "智能制造典型场景参考指引（2025年版）", file: "智能制造典型场景参考指引_(2025年版)-html-20251206.html", date: "04-19", category: "制造业与智能制造" },
+            { name: "电子信息制造业数字化转型实施方案", file: "电子信息制造业数字化转型实施方案-html-20251206.html", date: "06月", category: "制造业与智能制造" },
+            { name: "纺织工业数字化转型实施方案", file: "纺织工业数字化转型实施方案-html-20251206.html", date: "06月", category: "制造业与智能制造" },
+            { name: "食品工业数字化转型实施方案", file: "食品工业数字化转型实施方案-html-20251206.html", date: "06月", category: "制造业与智能制造" },
+            { name: "数据出境安全评估申报指南（第三版）", file: "数据出境安全评估申报指南（第三版）-html-20251206.html", date: "03月", category: "数据安全与治理" },
+            { name: "政务数据共享条例", file: "政务数据共享条例-html-20251206.html", date: "06-03", category: "数据安全与治理" },
+            { name: "教育部等九部门关于加快推进教育数字化的意见", file: "教育部等九部门关于加快推进教育数字化的意见-html-20251206.html", date: "04-11", category: "教育数字化" },
+            { name: "中国人民银行业务领域数据安全管理办法", file: "中国人民银行业务领域数据安全管理办法-html-20251206.html", date: "05-01", category: "数据安全与治理" },
+            { name: "六部门关于开展2025年度智能工厂梯度培育行动的通知", file: "六部门关于开展2025年度智能工厂梯度培育行动的通知-html-20251206.html", date: "06-19", category: "数字化转型战略" },
+            { name: "关于推广应用电子凭证会计数据标准的通知", file: "关于推广应用电子凭证会计数据标准的通知-html-20251206.html", date: "05-09", category: "财经政策" },
+            { name: "国家发展改革委_公安部_国家数据局关于全面推行以专项信用报告替代有无违法违规记录证明的通知", file: "国家发展改革委_公安部_国家数据局关于全面推行以专项信用报告替代有无违法违规记录证明的通知-html-20251206.html", date: "04-29", category: "政务服务创新" },
+            { name: "国家数据局综合司关于组织开展2025年可信数据空间创新发展试点工作的通知", file: "国家数据局综合司关于组织开展2025年可信数据空间创新发展试点工作的通知-html-20251206.html", date: "04-03", category: "数据安全与治理" },
+            { name: "印刷业数字化三年行动计划（2025-2027年）", file: "国家新闻出版署关于印发《印刷业数字化三年行动计划（2025—2027年）》的通知-html-20251206.html", date: "06-06", category: "制造业与智能制造" },
+            { name: "中国气象局办公室关于征集气象行业高质量数据集典型案例的通知", file: "中国气象局办公室关于征集气象行业高质量数据集典型案例的通知-html-20251206.html", date: "06-17", category: "政务服务创新" },
+            { name: "互联网平台企业涉税信息报送规定", file: "中华人民共和国国务院令（第810号）-html-20251206.html", date: "06-20", category: "法规条例" }
+        ];
+
+        // 生成全部文件网格
+        function generateAllFilesGrid(files = allFiles) {
+            const grid = document.getElementById('allFilesGrid');
+            if (files.length === 0) {
+                grid.innerHTML = '<div style="text-align: center; padding: 40px; color: #666; grid-column: 1 / -1;">没有找到匹配的政策文件</div>';
+                return;
+            }
+            grid.innerHTML = files.map(file => `
+                <a href="${file.file}" class="file-item" style="border-left-color: #667eea; display: flex; align-items: center; padding: 12px 15px; background: #f8f9fa; border-radius: 8px; text-decoration: none; color: #333; transition: all 0.3s ease;">
+                    <span class="file-icon" style="font-size: 16px; margin-right: 12px; color: #667eea;">📄</span>
+                    <div style="flex: 1;">
+                        <div class="file-name" style="font-size: 14px; line-height: 1.4;">${file.name}</div>
+                        <div style="font-size: 12px; color: #666; margin-top: 4px;">${file.category}</div>
+                    </div>
+                    <span class="file-date" style="font-size: 12px; color: #666; background: rgba(102, 126, 234, 0.1); padding: 4px 8px; border-radius: 12px;">${file.date}</span>
+                </a>
+            `).join('');
+        }
+
+        // 搜索功能
+        const searchInput = document.getElementById('searchInput');
+        const clearButton = document.getElementById('clearSearch');
+        
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            // 显示或隐藏清空按钮
+            if (searchTerm) {
+                clearButton.style.display = 'inline-block';
+            } else {
+                clearButton.style.display = 'none';
+            }
+            
+            const filteredFiles = allFiles.filter(file => 
+                file.name.toLowerCase().includes(searchTerm) ||
+                file.category.toLowerCase().includes(searchTerm)
+            );
+            generateAllFilesGrid(filteredFiles);
+        });
+        
+        // 清空搜索功能
+        clearButton.addEventListener('click', function() {
+            searchInput.value = '';
+            clearButton.style.display = 'none';
+            generateAllFilesGrid(allFiles);
+            searchInput.focus();
+        });
+
+        // 初始化
+        generateAllFilesGrid();
+
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const categories = document.querySelectorAll('.category');
+            categories.forEach((category, index) => {
+                category.style.opacity = '0';
+                category.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    category.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    category.style.opacity = '1';
+                    category.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
